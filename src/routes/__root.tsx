@@ -27,6 +27,13 @@ function RootLayout() {
             >
               Sorting
             </Link>
+            <Link
+              to="/tree"
+              className={s.topLink({ active: false })}
+              activeProps={{ className: s.topLink({ active: true }) }}
+            >
+              Tree
+            </Link>
           </nav>
         </div>
       </header>
