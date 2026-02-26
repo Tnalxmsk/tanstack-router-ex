@@ -1,4 +1,4 @@
-import { createGlobalTheme, globalStyle, style } from '@vanilla-extract/css'
+import { createGlobalTheme, globalStyle, keyframes, style } from '@vanilla-extract/css'
 import { recipe } from '@vanilla-extract/recipes'
 
 export const vars = createGlobalTheme(':root', {
@@ -64,6 +64,12 @@ export const topNavInner = style({
   alignItems: 'center',
   justifyContent: 'space-between',
   gap: 16,
+  '@media': {
+    '(max-width: 900px)': {
+      padding: '14px 16px',
+      flexWrap: 'wrap',
+    },
+  },
 })
 
 export const brand = style({
@@ -74,12 +80,21 @@ export const brand = style({
     '(min-width: 1280px)': {
       fontSize: 22,
     },
+    '(max-width: 600px)': {
+      fontSize: 17,
+    },
   },
 })
 
 export const topLinks = style({
   display: 'flex',
   gap: 8,
+  '@media': {
+    '(max-width: 600px)': {
+      gap: 6,
+      width: '100%',
+    },
+  },
 })
 
 export const topLink = recipe({
@@ -87,6 +102,12 @@ export const topLink = recipe({
     padding: '8px 12px',
     borderRadius: 8,
     color: vars.color.textMuted,
+    '@media': {
+      '(max-width: 600px)': {
+        padding: '7px 10px',
+        fontSize: 13,
+      },
+    },
   },
   variants: {
     active: {
@@ -103,6 +124,11 @@ export const pageContent = style({
   maxWidth: 1680,
   margin: '0 auto',
   padding: '28px 32px 42px',
+  '@media': {
+    '(max-width: 900px)': {
+      padding: '18px 16px 28px',
+    },
+  },
 })
 
 export const panel = style({
@@ -135,6 +161,10 @@ export const heroTitle = style({
     '(min-width: 1280px)': {
       fontSize: 'clamp(40px, 4.5vw, 68px)',
     },
+    '(max-width: 600px)': {
+      fontSize: 28,
+      lineHeight: 1.2,
+    },
   },
 })
 
@@ -148,6 +178,10 @@ export const heroSubtitle = style({
     '(min-width: 1280px)': {
       maxWidth: 920,
       fontSize: 18,
+    },
+    '(max-width: 600px)': {
+      fontSize: 14,
+      lineHeight: 1.45,
     },
   },
 })
@@ -165,6 +199,10 @@ export const button = recipe({
       '(min-width: 1280px)': {
         padding: '12px 18px',
         fontSize: 16,
+      },
+      '(max-width: 600px)': {
+        padding: '8px 12px',
+        fontSize: 13,
       },
     },
   },
@@ -212,12 +250,33 @@ export const algoCard = style({
   padding: 18,
   display: 'grid',
   gap: 10,
+  '@media': {
+    '(max-width: 600px)': {
+      padding: 14,
+      gap: 8,
+    },
+  },
 })
 
 globalStyle(`${algoCard} h3, ${algoCard} p`, { margin: 0 })
 globalStyle(`${algoCard} p`, { color: vars.color.textMuted, fontSize: 14 })
 globalStyle(`${algoCard} h3`, { fontSize: 24 })
 globalStyle(`${algoCard} p`, { color: vars.color.textMuted, fontSize: 16, lineHeight: 1.45 })
+globalStyle(`${algoCard} h3`, {
+  '@media': {
+    '(max-width: 600px)': {
+      fontSize: 20,
+    },
+  },
+})
+globalStyle(`${algoCard} p`, {
+  '@media': {
+    '(max-width: 600px)': {
+      fontSize: 14,
+      lineHeight: 1.4,
+    },
+  },
+})
 
 export const playgroundPage = style({
   display: 'grid',
@@ -229,6 +288,13 @@ export const playgroundHeader = style({
   justifyContent: 'space-between',
   gap: 18,
   alignItems: 'flex-start',
+  '@media': {
+    '(max-width: 900px)': {
+      flexDirection: 'column',
+      alignItems: 'stretch',
+      gap: 12,
+    },
+  },
 })
 
 globalStyle(`${playgroundHeader} h2, ${playgroundHeader} p`, { margin: 0 })
@@ -237,12 +303,31 @@ globalStyle(`${playgroundHeader} p + p`, { marginTop: 6 })
 export const muted = style({ color: vars.color.textMuted })
 globalStyle(`${playgroundHeader} h2`, { fontSize: 34 })
 globalStyle(`${playgroundHeader} p`, { fontSize: 16 })
+globalStyle(`${playgroundHeader} h2`, {
+  '@media': {
+    '(max-width: 600px)': {
+      fontSize: 24,
+    },
+  },
+})
+globalStyle(`${playgroundHeader} p`, {
+  '@media': {
+    '(max-width: 600px)': {
+      fontSize: 14,
+    },
+  },
+})
 
 export const algoSwitch = style({
   display: 'flex',
   gap: 8,
   flexWrap: 'wrap',
   justifyContent: 'flex-end',
+  '@media': {
+    '(max-width: 900px)': {
+      justifyContent: 'flex-start',
+    },
+  },
 })
 
 export const pill = recipe({
@@ -299,6 +384,10 @@ export const codeBlock = style({
       fontSize: 15,
       lineHeight: 1.6,
     },
+    '(max-width: 600px)': {
+      fontSize: 12,
+      lineHeight: 1.4,
+    },
   },
 })
 
@@ -331,6 +420,9 @@ export const canvasPanel = style({
     '(min-width: 1280px)': {
       minHeight: 560,
     },
+    '(max-width: 600px)': {
+      minHeight: 420,
+    },
   },
 })
 
@@ -349,11 +441,100 @@ export const canvasSurface = style({
   },
 })
 
+export const treeCanvasWrap = style({
+  width: '100%',
+  height: 400,
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: 10,
+  background: vars.color.bgCanvas,
+  overflow: 'auto',
+  '@media': {
+    '(min-width: 1280px)': {
+      height: 500,
+    },
+    '(max-width: 1180px)': {
+      height: 340,
+    },
+    '(max-width: 600px)': {
+      height: 260,
+    },
+  },
+})
+
+export const treeCanvas = style({
+  width: '100%',
+  minWidth: 0,
+  minHeight: 260,
+  display: 'block',
+  '@media': {
+    '(max-width: 900px)': {
+      minHeight: 220,
+    },
+  },
+})
+
+export const treeEdge = style({
+  stroke: vars.color.border,
+  strokeWidth: 2,
+})
+
+const pulseActive = keyframes({
+  '0%': { transform: 'scale(1)', opacity: 0.92 },
+  '50%': { transform: 'scale(1.08)', opacity: 1 },
+  '100%': { transform: 'scale(1)', opacity: 0.92 },
+})
+
+const pulseInsert = keyframes({
+  '0%': { transform: 'scale(1)', filter: 'brightness(1)' },
+  '45%': { transform: 'scale(1.12)', filter: 'brightness(1.2)' },
+  '100%': { transform: 'scale(1)', filter: 'brightness(1)' },
+})
+
+export const treeNode = style({
+  fill: vars.role.base,
+  stroke: vars.color.border,
+  strokeWidth: 2,
+})
+
+export const treeNodeRoot = style({
+  fill: vars.role.compare,
+  stroke: vars.color.border,
+  strokeWidth: 2,
+})
+
+export const treeNodeVisited = style({
+  fill: '#3f6481',
+  transition: 'fill 140ms ease',
+})
+
+export const treeNodeActive = style({
+  fill: vars.role.pivot,
+  transformOrigin: 'center',
+  animation: `${pulseActive} 820ms ease-in-out infinite`,
+})
+
+export const treeNodeInserted = style({
+  fill: vars.role.done,
+  transformOrigin: 'center',
+  animation: `${pulseInsert} 680ms ease-out 2`,
+})
+
+export const treeNodeText = style({
+  fill: vars.color.text,
+  fontSize: 12,
+  textAnchor: 'middle',
+  dominantBaseline: 'central',
+  fontWeight: 600,
+})
+
 export const inspectorPanel = style({
   minHeight: 470,
   '@media': {
     '(min-width: 1280px)': {
       minHeight: 560,
+    },
+    '(max-width: 600px)': {
+      minHeight: 360,
     },
   },
 })
@@ -370,6 +551,11 @@ export const messageCard = style({
   padding: 12,
   marginBottom: 10,
   background: '#111f2a',
+  '@media': {
+    '(max-width: 600px)': {
+      padding: 10,
+    },
+  },
 })
 
 export const messageLabel = style({
@@ -405,6 +591,11 @@ export const controlRow = style({
   alignItems: 'center',
   gap: 8,
   flexWrap: 'wrap',
+  '@media': {
+    '(max-width: 900px)': {
+      alignItems: 'flex-start',
+    },
+  },
 })
 
 export const controlRowMulti = style({
@@ -420,3 +611,6 @@ export const inlineLabel = style({
 globalStyle(`${controlRow} input[type='range']`, { width: 220 })
 globalStyle(`${controlRowMulti} ${inlineLabel}`, { marginRight: 6 })
 globalStyle(`${controlRow} span`, { fontSize: 15 })
+globalStyle(`${controlRow} ${inlineLabel}`, {
+  flexWrap: 'wrap',
+})
