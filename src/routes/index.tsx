@@ -24,6 +24,9 @@ function HomePage() {
       <Link to="/sorting" className={s.button({ tone: 'primary' })}>
         Open Sorting Playground
       </Link>
+      <Link to="/tree" className={s.button()}>
+        Open Tree Playground
+      </Link>
     </section>
   )
 }
